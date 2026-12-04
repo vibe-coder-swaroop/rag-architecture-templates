@@ -1,0 +1,21 @@
+Shipping FAQ - Acme
+
+Q: How much is shipping?
+A: Shipping is free on orders over 50 dollars. Below that, standard shipping
+costs 5 dollars and express shipping costs 15 dollars.
+
+Q: How long does standard shipping take?
+A: Standard delivery takes 3 to 5 business days after the order is dispatched.
+Orders placed after 2pm Eastern Time ship the following business day.
+
+Q: Do you ship internationally?
+A: We ship to 40 countries. International delivery takes 7 to 14 business days.
+Duties and import taxes are calculated at checkout and are paid by the customer.
+
+Q: Can I track my order?
+A: Yes. A tracking link is emailed as soon as the parcel is handed to the
+carrier, and it is also available in your account under Order History.
+
+Q: What happens if my package is lost?
+A: If tracking has not updated for 10 business days, contact support and we
+will either reship the order or issue a full refund, your choice.
