@@ -1,0 +1,14 @@
+# Template: 39-structured-rag
+# Captured from a clean venv: pip install -e '.[dev]'
+
+$ ruff check core variants tests data
+All checks passed!
+
+$ mypy core variants
+Success: no issues found in 66 source files
+
+$ pytest -q
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+23 passed, 1 warning in 0.19s
