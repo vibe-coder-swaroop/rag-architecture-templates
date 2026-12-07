@@ -1,0 +1,14 @@
+variant: t4
+title: Text-to-SQL RAG
+docs_path: data/generated/northwind/docs
+eval_set: evals/t4.jsonl
+retrieval:
+  store: memory
+  collection: t4_schema
+sql:
+  enabled: true
+  dsn_default: sqlite:///data/generated/northwind/orders.db
+  allowed_tables: [customers, products, orders, order_items, invoices]
+  row_limit: 200
+  timeout_seconds: 10
+  admin_shows_sql: true
