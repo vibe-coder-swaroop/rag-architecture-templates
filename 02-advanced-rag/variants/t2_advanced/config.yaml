@@ -1,0 +1,17 @@
+variant: t2
+title: Advanced RAG
+docs_path: data/generated/northwind/docs
+eval_set: evals/t2.jsonl
+retrieval:
+  store: memory
+  collection: t2_advanced
+  mode: hybrid
+  k_retrieve: 30
+  k_final: 5
+  min_score: 0.08
+  rerank: true
+  rrf_k: 60
+chunking:
+  size_tokens: 800
+  overlap_tokens: 100
+  contextual_prefix: false
