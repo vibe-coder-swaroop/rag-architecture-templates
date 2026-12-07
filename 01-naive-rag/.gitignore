@@ -1,33 +1,9 @@
-# Python
 __pycache__/
 *.py[cod]
-*.egg-info/
-.eggs/
-build/
-dist/
 .venv/
-venv/
-env/
-
-# Tooling
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.coverage
-htmlcov/
-.mypy/
-
-# Runtime data
-data/
-*.sqlite3
+data/generated/
 *.db
-
-# Environment
 .env
-.env.*
-!.env.example
-
-# Editors / OS
-.vscode/
-.idea/
-.DS_Store
