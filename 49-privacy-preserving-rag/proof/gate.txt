@@ -1,0 +1,14 @@
+# Template: 49-privacy-preserving-rag
+# Captured from a clean venv: pip install -e '.[dev]'
+
+$ ruff check core variants tests data
+All checks passed!
+
+$ mypy core variants
+Success: no issues found in 66 source files
+
+$ pytest -q
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+19 passed, 5 warnings in 0.36s
