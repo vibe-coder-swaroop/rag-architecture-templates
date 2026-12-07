@@ -1,0 +1,21 @@
+variant: t8
+title: Multi-tenant Privacy RAG
+docs_path: data/generated/northwind/tenants
+eval_set: evals/t8.jsonl
+retrieval:
+  store: memory
+  collection: t8_multitenant
+  mode: hybrid
+  k_retrieve: 30
+  k_final: 5
+  min_score: 0.08
+  rerank: true
+verify:
+  audit_path: data/generated/t8_audit.db
+tenancy:
+  enabled: true
+  jwt_secret_env: JWT_SECRET
+  jwt_secret_default: dev-secret-change-me
+  pii_redaction: true
+  local_only: false
+  sync_root: data/generated/northwind/tenants
