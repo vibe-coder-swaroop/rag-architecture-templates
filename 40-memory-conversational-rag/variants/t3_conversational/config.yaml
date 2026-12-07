@@ -1,0 +1,25 @@
+variant: t3
+title: Conversational RAG
+docs_path: data/generated/northwind/docs
+eval_set: evals/t3.jsonl
+retrieval:
+  store: memory
+  collection: t3_conversational
+  mode: hybrid
+  k_retrieve: 30
+  k_final: 5
+  min_score: 0.08
+  rerank: true
+  query_rewrite: true
+memory:
+  enabled: true
+  backend: memory
+  last_turns: 6
+  summarise_after: 10
+  ttl_seconds: 3600
+  rate_limit_per_minute: 10
+  handoff_message: A colleague will reply within one working day.
+  handoff_contact: support@northwind-fab.example
+  languages: [en, es]
+generation:
+  tone: Friendly, plain English, short sentences, no jargon, never promise delivery dates.
