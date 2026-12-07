@@ -1,27 +1,54 @@
 # RAG Architecture Templates
 
-**52 RAG architectures. 52 self-contained, production-shaped templates.**
+**52 RAG architectures. One self-contained, sellable template each.**
 
-Every folder is an independent, runnable project - not a snippet, not a
-pseudo-code sketch. Each one has a real pipeline, a real HTTP API, a real CLI,
-tests that pass, a Dockerfile, and documentation you can hand to a client.
+Every folder is an independent, production-shaped project — not a snippet, not a pseudo-code
+sketch. Each one has a real pipeline, a real HTTP API, a real evaluation set, tests that pass
+from a clean clone, a Dockerfile, and documentation you can hand to a client.
 
-Built as a starting point for client work: pick the architecture that matches
-the problem, drop it into a project, restyle it, ship it.
+Built as a starting point for client work: pick the architecture that matches the problem, copy
+the folder into your project, swap the providers, restyle it, ship it.
 
 ---
 
-## The collection
+## Status
 
-Each template is numbered by the order worth building them in, not by novelty.
-Start at 01 and work up - each one assumes you understand the one before it.
+8 of 52 templates are built and verified. The rest are listed below with their place in the
+build order.
+
+| # | Template | Architecture | Gate |
+|---|---|---|---|
+| [01](./01-naive-rag) | **Naive RAG** | Baseline retrieve-and-generate | 17 tests, 0 eval failures |
+| [02](./02-advanced-rag) | **Advanced RAG** | Hybrid BM25 + dense, cross-encoder reranking | 17 tests, 0 eval failures |
+| [16](./16-agentic-rag) | **Agentic RAG** | Router → retrieve → grade → rewrite → generate | 17 tests, 0 eval failures |
+| [36](./36-multimodal-rag) | **Multimodal RAG** | Document triage: prose, tables, scans | 17 tests, 0 eval failures |
+| [39](./39-structured-rag) | **Structured RAG** | Text-to-SQL with write blocking | 23 tests, 0 eval failures |
+| [40](./40-memory-conversational-rag) | **Memory / Conversational RAG** | Sessions, rewriting, human handoff | 19 tests, 0 eval failures |
+| [48](./48-verifiable-citation-rag) | **Verifiable RAG** | Per-claim entailment and audit trail | 17 tests, 0 eval failures |
+| [49](./49-privacy-preserving-rag) | **Privacy-Preserving RAG** | Multi-tenant isolation, JWT, RBAC | 19 tests, 0 eval failures |
+
+Every template above passes, from a clean virtualenv:
+
+- `ruff check core variants tests data` — no findings
+- `mypy core variants` — no issues
+- `pytest -q` — all tests pass
+- `python -m core.evals.runner --variant ` — zero failed questions
+
+The captured output of each run is in that template's `proof/gate.txt`.
+
+---
+
+## The full list
+
+Numbered by the order worth building them in, not by novelty. Start at 01 and work up — each
+one assumes you understand the one before it.
 
 ### Core pipeline
 
 | # | Template | What it does | Status |
 |---|---|---|---|
-| [01](./01-naive-rag) | **Naive RAG** | Chunk, embed, store, retrieve, generate | ✅ Ready |
-| 02 | Advanced RAG | + hybrid BM25/dense retrieval, cross-encoder reranking | Planned |
+| [01](./01-naive-rag) | Naive RAG | Chunk, embed, store, retrieve, generate | ✅ Ready |
+| [02](./02-advanced-rag) | Advanced RAG | + hybrid BM25/dense retrieval, cross-encoder reranking | ✅ Ready |
 | 03 | Modular RAG | Five independently swappable pipeline stages | Planned |
 | 04 | Long-Context RAG | Whole documents in context, no retrieval hop | Planned |
 | 05 | Cache-Augmented Generation | Precomputed KV cache for the whole corpus | Planned |
@@ -45,7 +72,7 @@ Start at 01 and work up - each one assumes you understand the one before it.
 
 | # | Template | What it does | Status |
 |---|---|---|---|
-| 16 | Agentic RAG | LLM drives retrieval and tool calls in a loop | Planned |
+| [16](./16-agentic-rag) | Agentic RAG | LLM drives retrieval and tool calls in a loop | ✅ Ready |
 | 17 | Agentic Web RAG | Live web search as the retrieval backend | Planned |
 | 18 | Deep Research RAG | Parallel agents, long-form cited report | Planned |
 | 19 | Tree of Thought RAG | Competing branches, scored and pruned | Planned |
@@ -85,16 +112,16 @@ Start at 01 and work up - each one assumes you understand the one before it.
 
 | # | Template | What it does | Status |
 |---|---|---|---|
-| 36 | Multimodal RAG | Images, video, audio and pages as first-class evidence | Planned |
+| [36](./36-multimodal-rag) | Multimodal RAG | Images, video, audio and pages as first-class evidence | ✅ Ready |
 | 37 | VisRAG | VLM reads pages as images, no OCR | Planned |
 | 38 | Table-Aware RAG | Row-level chunking with column headers | Planned |
-| 39 | Structured RAG | Text-to-SQL with schema linking | Planned |
+| [39](./39-structured-rag) | Structured RAG | Text-to-SQL with schema linking | ✅ Ready |
 
 ### Memory and conversation
 
 | # | Template | What it does | Status |
 |---|---|---|---|
-| 40 | Memory / Conversational RAG | Tiered memory, history-aware query rewriting | Planned |
+| [40](./40-memory-conversational-rag) | Memory / Conversational RAG | Tiered memory, history-aware query rewriting | ✅ Ready |
 
 ### Training-time
 
@@ -112,8 +139,8 @@ Start at 01 and work up - each one assumes you understand the one before it.
 
 | # | Template | What it does | Status |
 |---|---|---|---|
-| 48 | Verifiable / Citation RAG | Per-claim NLI attribution verification | Planned |
-| 49 | Privacy-Preserving RAG | On-device embedding, DP noise, federated retrieval | Planned |
+| [48](./48-verifiable-citation-rag) | Verifiable / Citation RAG | Per-claim NLI attribution verification | ✅ Ready |
+| [49](./49-privacy-preserving-rag) | Privacy-Preserving RAG | On-device embedding, DP noise, federated retrieval | ✅ Ready |
 | 50 | Streaming / Real-Time RAG | Event stream to index in seconds | Planned |
 | 51 | SURGE | Schema-constrained generation with per-field grounding | Planned |
 | 52 | Recursive Document Summarization RAG | Multi-level summary tree with query routing | Planned |
@@ -123,26 +150,48 @@ Start at 01 and work up - each one assumes you understand the one before it.
 ## What every template includes
 
 ```
-<NN>-<name>/
-  src/<package>/          Clean, layered, typed source
-  tests/                  Tests that run offline, no API keys
-  data/sample-docs/       Realistic sample documents
-  README.md               Setup, architecture, API reference, extension guide
-  .env.example            Every setting documented
-  Dockerfile              Production container
-  docker-compose.yml      One-command run
-  Makefile                install / test / lint / serve
-  pyproject.toml          Packaging, ruff and mypy config
+NN-name/
+  core/                  the shared engine, vendored so the folder stands alone
+  variants/tN_*/        the variant's config.yaml and entry point
+  tests/                engine tests plus this variant's own
+  data/synthetic/       deterministic corpus generator
+  evals/tN.jsonl        the evaluation set
+  deploy/               Dockerfile, docker-compose.yml, .env.example
+  proof/gate.txt        captured ruff / mypy / pytest output
+  pyproject.toml        packaging, ruff and mypy config
+  Makefile              bootstrap / test / lint / eval / run / gate
+  README.md             setup, architecture, API reference, known limits
 ```
 
-Every template is built to the same conventions, so moving from one to another
-is muscle memory:
+Every template is built to the same conventions, so moving from one to another is muscle memory:
 
-- **Three protocols to swap** - embedder, vector store, generator
-- **One pipeline object** - `ingest()` and `query()`
-- **Config from the environment** - nothing hardcoded
-- **Offline mode** - the whole thing runs with no API key
-- **Citations on every answer** - traceable to a source passage
+- **Three interfaces to swap** — `ChatLLM`, `Embedder`, `VectorStore`
+- **One config file** — `variants/tN/config.yaml` is the only thing that distinguishes a template
+- **Offline by default** — a deterministic fake LLM, embedder, reranker and NLI model, so the
+  whole thing runs with no API key, no Docker and no external services
+- **Real evaluation** — recall, MRR, refusal rate and latency, measured from an executed run
+
+### The shared engine
+
+All eight templates are built on the same engine, vendored into each folder so it runs alone:
+
+```
+core/
+  config/         typed config, YAML loading, model presets
+  adapters/       ChatLLM, Embedder, Reranker, Entailment + fake/openai/ollama/local impls
+  store/          VectorStore interface + memory / chroma / qdrant / bm25
+  ingest/         loaders, triage, chunker, contextual augmentation
+  retrieval/      dense/sparse search, RRF fusion, reranking
+  generation/     prompts, guardrails, generation
+  memory/         session state, follow-up rewriting
+  sql/            schema index, validation, execution, text-to-SQL agent
+  agent/          the agent state machine and its budgets
+  verify/         claim decomposition, entailment, audit trail
+  tenancy/        JWT, RBAC, PII redaction, tenant lifecycle
+  observability/  logging, cost accounting, traces
+  evals/          metrics, runner, report
+  api/            the FastAPI app factory
+```
 
 ---
 
@@ -152,8 +201,8 @@ These are starting points, not finished products. The intended workflow:
 
 1. **Pick the architecture** the client's problem actually calls for
 2. **Copy the folder** into your project
-3. **Swap the providers** - their vector DB, their LLM, their auth
-4. **Restyle** - wire the API into their existing stack
+3. **Swap the providers** — their vector DB, their LLM, their auth
+4. **Restyle** — wire the API into their existing stack
 5. **Ship**
 
 The README in each folder documents what to change and why.
@@ -162,43 +211,32 @@ The README in each folder documents what to change and why.
 
 ## Design principles
 
-**Boring chunking wins.** 2026 benchmarks favour fixed-size recursive
-splitting at ~500 tokens with 10-20% overlap (69% accuracy) over semantic
-chunking (54%). Every template starts there and only deviates when the
-architecture demands it.
+**Offline first.** Every template runs end to end with no API key. That makes them demoable,
+testable in CI, and honest about what is measured versus what is mocked.
 
-**Hybrid search + reranking is the upgrade that matters.** It adds 10-30%
-precision for 50-100ms. More architecture rarely beats it.
+**Measure retrieval and generation separately.** They fail independently, and you cannot fix
+what you have not measured.
 
-**Escalate the paradigm last.** A well-built Advanced RAG system beats a
-naive Agentic one on most workloads, at a fraction of the latency and cost.
+**Refuse rather than guess.** Out-of-scope questions must produce a refusal, not a confident
+wrong answer. Every template has an out-of-scope refusal rate in its evaluation.
 
-**Measure retrieval and generation separately.** They fail independently, and
-you cannot fix what you have not measured.
+**Report undefined metrics as null.** A metric with no labelled questions reports `null`,
+not `0.0`. A zero reads like a failure when nothing was measured.
 
----
-
-## Status
-
-Templates are built and verified one at a time, in order. Each is pushed only
-after its test suite passes and its end-to-end flow has been exercised.
-
-- [x] **01 Naive RAG** - 27 tests passing, CLI + API verified end to end
-- [ ] 02 Advanced RAG
-- [ ] 03 Modular RAG
-- [ ] ...through 52
+**Escalate the paradigm last.** A well-built Advanced RAG system beats a naive Agentic one on
+most workloads, at a fraction of the latency and cost.
 
 ---
 
 ## License
 
-MIT - see [LICENSE](LICENSE). Use freely in client work, modify, resell.
+MIT — see [LICENSE](LICENSE). Use freely in client work, modify, resell.
 
 ---
 
 ## Acknowledgements
 
-Architectures and techniques are drawn from the published literature and
-mainstream open-source projects - LangChain, LlamaIndex, Haystack, Microsoft
-GraphRAG, LightRAG, RAGFlow, DSPy and others. Every template credits the
-origins in its own README.
+The engine and the eight finished templates are built on patterns from the published literature
+and mainstream open-source projects — LangChain, LlamaIndex, Haystack, Microsoft GraphRAG,
+LightRAG, RAGFlow, DSPy, ColBERT, RAPTOR and others. Each template credits its origins in its
+own README.
