@@ -1,39 +1,43 @@
-.DEFAULT_GOAL := help
 PY ?= python3
+VENV ?= .venv
+BIN := $(VENV)/bin
+V ?= t1
 
-.PHONY: help install install-dev test lint format typecheck serve ingest demo clean
+.PHONY: bootstrap data test lint typecheck eval run up down clean gate
 
-help: ## Show this help.
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
+bootstrap:
+	$(PY) -m venv $(VENV)
+	$(BIN)/pip install -U pip
+	$(BIN)/pip install -e ".[dev]"
+	$(BIN)/python data/synthetic/generate.py
+	@echo "bootstrap complete"
 
-install: ## Install runtime dependencies.
-	$(PY) -m pip install -r requirements.txt
+data:
+	$(BIN)/python data/synthetic/generate.py
 
-install-dev: ## Install runtime + dev dependencies.
-	$(PY) -m pip install -r requirements-dev.txt
+test:
+	$(BIN)/pytest -q
 
-test: ## Run the test suite.
-	$(PY) -m pytest
+lint:
+	$(BIN)/ruff check core variants tests data
 
-lint: ## Lint with ruff.
-	$(PY) -m ruff check src tests
+typecheck:
+	$(BIN)/mypy core variants
 
-format: ## Auto-format with ruff.
-	$(PY) -m ruff format src tests
+eval:
+	$(BIN)/python -m core.evals.runner --variant $(V)
 
-typecheck: ## Type-check with mypy.
-	$(PY) -m mypy
+run:
+	$(BIN)/uvicorn variants.t1_starter.main:app --port 8001
 
-serve: ## Run the API on :8000.
-	$(PY) -m naive_rag serve
+up:
+	docker compose -f deploy/docker-compose.yml --profile $(V) up --build
 
-ingest: ## Index ./data/sample-docs (override with DOCS=path).
-	$(PY) -m naive_rag ingest $(or $(DOCS),./data/sample-docs)
+down:
+	docker compose -f deploy/docker-compose.yml --profile $(V) down -v
 
-demo: ## Ingest the sample docs and ask a question. Fully offline.
-	RAG_OFFLINE=true $(PY) -m naive_rag ingest ./data/sample-docs --reset
-	RAG_OFFLINE=true $(PY) -m naive_rag query "What is the refund policy?"
+gate: lint typecheck test
+	$(BIN)/python -m core.evals.runner --variant all
 
-clean: ## Remove caches and generated data.
-	rm -rf .pytest_cache .mypy_cache .ruff_cache build dist *.egg-info src/*.egg-info data/chroma
-	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
+clean:
+	rm -rf $(VENV) .pytest_cache **/__pycache__ data/generated evals/*.jsonl
