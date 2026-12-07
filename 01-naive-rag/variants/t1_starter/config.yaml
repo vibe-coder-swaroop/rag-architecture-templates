@@ -1,0 +1,17 @@
+variant: t1
+title: Starter RAG
+docs_path: data/generated/northwind/docs/basic
+eval_set: evals/t1.jsonl
+retrieval:
+  store: memory
+  collection: t1_starter
+  mode: dense
+  k_retrieve: 5
+  k_final: 5
+  min_score: 0.08
+  rerank: false
+chunking:
+  size_tokens: 800
+  overlap_tokens: 100
+generation:
+  fallback_message: I could not find that in the provided documents.
