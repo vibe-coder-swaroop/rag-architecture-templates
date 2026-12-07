@@ -1,0 +1,23 @@
+variant: t6
+title: Agentic RAG
+docs_path: data/generated/northwind/docs
+eval_set: evals/t6.jsonl
+retrieval:
+  store: memory
+  collection: t6_agent
+  mode: hybrid
+  k_retrieve: 30
+  k_final: 5
+  min_score: 0.08
+  rerank: true
+sql:
+  enabled: true
+  dsn_default: sqlite:///data/generated/northwind/orders.db
+  allowed_tables: [customers, products, orders, order_items, invoices]
+agent:
+  enabled: true
+  max_steps: 5
+  max_retries: 1
+  max_tokens_per_query: 8000
+  web_search: false
+  tool_allowlist: [retrieve, sql]
