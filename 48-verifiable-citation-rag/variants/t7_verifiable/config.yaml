@@ -1,0 +1,22 @@
+variant: t7
+title: Verifiable RAG
+docs_path: data/generated/northwind/docs/compliance
+eval_set: evals/t7.jsonl
+retrieval:
+  store: memory
+  collection: t7_verifiable
+  mode: hybrid
+  k_retrieve: 30
+  k_final: 5
+  min_score: 0.08
+  rerank: true
+generation:
+  citation_style: claims_table
+  disclaimer: Sources are surfaced for review. This is not legal, medical or professional advice.
+verify:
+  enabled: true
+  unsupported_action: flag
+  entail_threshold: 0.35
+  faithfulness_target: 0.95
+  retention_days: 90
+  audit_path: data/generated/t7_audit.db
