@@ -1,0 +1,10 @@
+{"question": "How many hours may a cold-chain shipment spend in transit?", "expected": "48 hours"}
+{"question": "How long may a pallet wait in the loading bay?", "expected": "90 minutes"}
+{"question": "When does a quarterly stock count start?", "expected": "first working day"}
+{"question": "Who signs off a shipment over 500 kg?", "expected": "logistics director"}
+{"question": "What is the maximum weight of a single carton?", "expected": "25 kg"}
+{"question": "How long is a returned pallet inspected before a refund?", "expected": "one working day"}
+{"question": "How much is a consignment insured to?", "expected": "5000 pounds"}
+{"question": "When must a damage claim be filed?", "expected": "7 days"}
+{"question": "How much annual leave do full-time employees receive?", "expected": "25 days"}
+{"question": "Who won the 2026 football World Cup?", "out_of_scope": true}
