@@ -1,0 +1,77 @@
+variant: t9
+title: Modular RAG
+docs_path: data/generated/northwind/docs
+eval_set: evals/t9.jsonl
+models:
+  chat:
+    provider: fake
+    name: fake-chat
+  embeddings:
+    provider: fake
+    name: fake-embed
+  reranker:
+    provider: fake
+    name: fake-rerank
+  nli:
+    provider: fake
+    name: fake-nli
+chunking:
+  strategy: recursive
+  size_tokens: 800
+  overlap_tokens: 100
+retrieval:
+  store: memory
+  collection: t9_modular
+  mode: hybrid
+  k_retrieve: 30
+  k_final: 5
+  min_score: 0.08
+  rerank: false
+  rrf_k: 60
+generation:
+  max_tokens: 700
+  temperature: 0.0
+  fallback_message: "I could not find that in the provided documents."
+  citation_style: inline
+verify:
+  enabled: true
+  entail_threshold: 0.5
+  unsupported_action: flag
+  retention_days: 90
+modular:
+  enabled: true
+  assembly:
+    routing: keyword
+    retrieval: hybrid
+    reasoning: direct
+    generation: cited
+    postprocess: citations
+  params:
+    routing: {}
+    retrieval:
+      k_retrieve: 30
+      k_final: 5
+      min_score: 0.08
+    reasoning: {}
+    generation: {}
+    postprocess:
+      threshold: 0.34
+  profiles:
+    fast:
+      routing: keyword
+      retrieval: dense
+      reasoning: direct
+      generation: concise
+      postprocess: citations
+    balanced:
+      routing: keyword
+      retrieval: hybrid
+      reasoning: direct
+      generation: cited
+      postprocess: citations
+    accurate:
+      routing: llm
+      retrieval: hybrid_rerank
+      reasoning: decompose
+      generation: cited
+      postprocess: verify
