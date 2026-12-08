@@ -13,13 +13,14 @@ the folder into your project, swap the providers, restyle it, ship it.
 
 ## Status
 
-8 of 52 templates are built and verified. The rest are listed below with their place in the
+9 of 52 templates are built and verified. The rest are listed below with their place in the
 build order.
 
 | # | Template | Architecture | Gate |
 |---|---|---|---|
 | [01](./01-naive-rag) | **Naive RAG** | Baseline retrieve-and-generate | 17 tests, 0 eval failures |
 | [02](./02-advanced-rag) | **Advanced RAG** | Hybrid BM25 + dense, cross-encoder reranking | 17 tests, 0 eval failures |
+| [03](./03-modular-rag) | **Modular RAG** | Five independently swappable pipeline stages | 44 tests, 0 eval failures |
 | [16](./16-agentic-rag) | **Agentic RAG** | Router → retrieve → grade → rewrite → generate | 17 tests, 0 eval failures |
 | [36](./36-multimodal-rag) | **Multimodal RAG** | Document triage: prose, tables, scans | 17 tests, 0 eval failures |
 | [39](./39-structured-rag) | **Structured RAG** | Text-to-SQL with write blocking | 23 tests, 0 eval failures |
@@ -36,6 +37,21 @@ Every template above passes, from a clean virtualenv:
 
 The captured output of each run is in that template's `proof/gate.txt`.
 
+Folder numbers follow the architecture taxonomy. The variant directory and the evaluation file
+keep their own internal id, so they do not always match:
+
+| Folder | Variant directory | Evaluation set | Port |
+|---|---|---|---|
+| `01-naive-rag` | `variants/t1_starter` | `evals/t1.jsonl` | 8001 |
+| `02-advanced-rag` | `variants/t2_advanced` | `evals/t2.jsonl` | 8002 |
+| `03-modular-rag` | `variants/t9_modular` | `evals/t9.jsonl` | 8009 |
+| `16-agentic-rag` | `variants/t6_agentic` | `evals/t6.jsonl` | 8006 |
+| `36-multimodal-rag` | `variants/t5_document_heavy` | `evals/t5.jsonl` | 8005 |
+| `39-structured-rag` | `variants/t4_text_to_sql` | `evals/t4.jsonl` | 8004 |
+| `40-memory-conversational-rag` | `variants/t3_conversational` | `evals/t3.jsonl` | 8003 |
+| `48-verifiable-citation-rag` | `variants/t7_verifiable` | `evals/t7.jsonl` | 8007 |
+| `49-privacy-preserving-rag` | `variants/t8_multitenant` | `evals/t8.jsonl` | 8008 |
+
 ---
 
 ## The full list
@@ -49,7 +65,7 @@ one assumes you understand the one before it.
 |---|---|---|---|
 | [01](./01-naive-rag) | Naive RAG | Chunk, embed, store, retrieve, generate | ✅ Ready |
 | [02](./02-advanced-rag) | Advanced RAG | + hybrid BM25/dense retrieval, cross-encoder reranking | ✅ Ready |
-| 03 | Modular RAG | Five independently swappable pipeline stages | Planned |
+| [03](./03-modular-rag) | Modular RAG | Five independently swappable pipeline stages | ✅ Ready |
 | 04 | Long-Context RAG | Whole documents in context, no retrieval hop | Planned |
 | 05 | Cache-Augmented Generation | Precomputed KV cache for the whole corpus | Planned |
 
@@ -173,7 +189,9 @@ Every template is built to the same conventions, so moving from one to another i
 
 ### The shared engine
 
-All eight templates are built on the same engine, vendored into each folder so it runs alone:
+All nine templates are built on the same engine, vendored into each folder so it runs alone.
+Template 03 adds one package to it, `core/modular/`, because the modular pipeline is the point of
+that template:
 
 ```
 core/
@@ -191,6 +209,8 @@ core/
   observability/  logging, cost accounting, traces
   evals/          metrics, runner, report
   api/            the FastAPI app factory
+  text.py         shared tokenisation and the relevance threshold
+  modular/        the modular layer - stage registry, pipeline and shipped modules (03 only)
 ```
 
 ---
@@ -236,7 +256,9 @@ MIT — see [LICENSE](LICENSE). Use freely in client work, modify, resell.
 
 ## Acknowledgements
 
-The engine and the eight finished templates are built on patterns from the published literature
+The engine and the nine finished templates are built on patterns from the published literature
 and mainstream open-source projects — LangChain, LlamaIndex, Haystack, Microsoft GraphRAG,
-LightRAG, RAGFlow, DSPy, ColBERT, RAPTOR and others. Each template credits its origins in its
+LightRAG, RAGFlow, DSPy, ColBERT, RAPTOR and others. The modular pipeline follows the
+five-stage decomposition in *Modular RAG: Transforming RAG Systems into LEGO-like Reconfigurable
+Frameworks* (Gao et al., 2024). Each template credits its origins in its
 own README.
