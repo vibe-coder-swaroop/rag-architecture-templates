@@ -13,7 +13,7 @@ the folder into your project, swap the providers, restyle it, ship it.
 
 ## Status
 
-10 of 52 templates are built and verified. The rest are listed below with their place in the
+11 of 52 templates are built and verified. The rest are listed below with their place in the
 build order.
 
 | # | Template | Architecture | Gate |
@@ -22,6 +22,7 @@ build order.
 | [02](./02-advanced-rag) | **Advanced RAG** | Hybrid BM25 + dense, cross-encoder reranking | 17 tests, 0 eval failures |
 | [03](./03-modular-rag) | **Modular RAG** | Five independently swappable pipeline stages | 44 tests, 0 eval failures |
 | [04](./04-long-context-rag) | **Long-Context RAG** | Whole documents in the prompt, no top-k hop | 33 tests, 0 eval failures |
+| [05](./05-cache-augmented-generation) | **Cache-Augmented Generation** | Corpus encoded once at index time, reused by every query | 35 tests, 0 eval failures |
 | [16](./16-agentic-rag) | **Agentic RAG** | Router → retrieve → grade → rewrite → generate | 17 tests, 0 eval failures |
 | [36](./36-multimodal-rag) | **Multimodal RAG** | Document triage: prose, tables, scans | 17 tests, 0 eval failures |
 | [39](./39-structured-rag) | **Structured RAG** | Text-to-SQL with write blocking | 23 tests, 0 eval failures |
@@ -47,6 +48,7 @@ keep their own internal id, so they do not always match:
 | `02-advanced-rag` | `variants/t2_advanced` | `evals/t2.jsonl` | 8002 |
 | `03-modular-rag` | `variants/t9_modular` | `evals/t9.jsonl` | 8009 |
 | `04-long-context-rag` | `variants/t10_long_context` | `evals/t10.jsonl` | 8010 |
+| `05-cache-augmented-generation` | `variants/t11_cache_augmented` | `evals/t11.jsonl` | 8011 |
 | `16-agentic-rag` | `variants/t6_agentic` | `evals/t6.jsonl` | 8006 |
 | `36-multimodal-rag` | `variants/t5_document_heavy` | `evals/t5.jsonl` | 8005 |
 | `39-structured-rag` | `variants/t4_text_to_sql` | `evals/t4.jsonl` | 8004 |
@@ -69,7 +71,7 @@ one assumes you understand the one before it.
 | [02](./02-advanced-rag) | Advanced RAG | + hybrid BM25/dense retrieval, cross-encoder reranking | ✅ Ready |
 | [03](./03-modular-rag) | Modular RAG | Five independently swappable pipeline stages | ✅ Ready |
 | [04](./04-long-context-rag) | Long-Context RAG | Whole documents in context, no retrieval hop | ✅ Ready |
-| 05 | Cache-Augmented Generation | Precomputed KV cache for the whole corpus | Planned |
+| [05](./05-cache-augmented-generation) | Cache-Augmented Generation | Precomputed KV cache for the whole corpus | ✅ Ready |
 
 ### Adaptive and corrective
 
@@ -191,10 +193,11 @@ Every template is built to the same conventions, so moving from one to another i
 
 ### The shared engine
 
-All ten templates are built on the same engine, vendored into each folder so it runs alone.
-Two of them add to it: template 03 adds `core/modular/`, because the modular pipeline is the
-point of that template, and template 04 adds `core/retrieval/long_context.py`, because the
-whole-document strategy is the point of that one:
+All eleven templates are built on the same engine, vendored into each folder so it runs
+alone. Three of them add to it: template 03 adds `core/modular/`, because the modular pipeline
+is the point of that template, template 04 adds `core/retrieval/long_context.py`, because the
+whole-document strategy is the point of that one, and template 05 adds `core/cache/`, because
+the corpus prefix cache is the point of that one:
 
 ```
 core/
@@ -215,6 +218,7 @@ core/
   api/            the FastAPI app factory
   text.py         shared tokenisation and the relevance threshold
   modular/        the modular layer - stage registry, pipeline and shipped modules (03 only)
+  cache/          the corpus prefix cache - build, reuse, invalidate, stats (05 only)
 ```
 
 ---
@@ -260,9 +264,10 @@ MIT — see [LICENSE](LICENSE). Use freely in client work, modify, resell.
 
 ## Acknowledgements
 
-The engine and the ten finished templates are built on patterns from the published literature
+The engine and the eleven finished templates are built on patterns from the published literature
 and mainstream open-source projects — LangChain, LlamaIndex, Haystack, Microsoft GraphRAG,
 LightRAG, RAGFlow, DSPy, ColBERT, RAPTOR and others. The modular pipeline follows the
 five-stage decomposition in *Modular RAG: Transforming RAG Systems into LEGO-like Reconfigurable
-Frameworks* (Gao et al., 2024). Each template credits its origins in its
+Frameworks* (Gao et al., 2024), and the index-time encoding in *Cache-Augmented
+Generation* (Shi et al., 2024). Each template credits its origins in its
 own README.
