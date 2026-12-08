@@ -1,0 +1,37 @@
+variant: t10
+title: Long-Context RAG
+docs_path: data/generated/northwind/docs
+eval_set: evals/t10.jsonl
+models:
+  chat:
+    provider: fake
+    name: fake-chat
+  embeddings:
+    provider: fake
+    name: fake-embed
+chunking:
+  # Small chunks on purpose. The chunk boundary is a storage detail here:
+  # the whole document is reassembled before it reaches the model.
+  strategy: recursive
+  size_tokens: 250
+  overlap_tokens: 40
+retrieval:
+  store: memory
+  collection: t10_long_context
+  mode: dense
+  k_retrieve: 30
+  k_final: 5
+  min_score: 0.08
+  rerank: false
+generation:
+  max_tokens: 700
+  temperature: 0.0
+  fallback_message: "I could not find that in the provided documents."
+  citation_style: inline
+  context_max_chars: 60000
+long_context:
+  enabled: true
+  max_documents: 3
+  candidate_chunks: 30
+  max_chars: 50000
+  min_score: 0.0
