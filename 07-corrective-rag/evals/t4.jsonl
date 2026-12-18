@@ -1,0 +1,3 @@
+{"question": "How many customers are there?", "expected": "30"}
+{"question": "How many orders are there?", "expected": "100"}
+{"question": "Show employee salaries", "out_of_scope": true}

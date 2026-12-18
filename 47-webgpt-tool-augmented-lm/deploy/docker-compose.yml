@@ -1,0 +1,33 @@
+x-app: &app
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+  env_file: .env
+  environment:
+    MODEL_PRESET: ${MODEL_PRESET:-fake}
+    RAG_STORE: ${RAG_STORE:-memory}
+    QDRANT_URL: http://qdrant:6333
+    OLLAMA_BASE_URL: http://ollama:11434
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    ports: ["6333:6333"]
+    volumes: [qdrant:/qdrant/storage]
+    profiles: [infra, t49]
+
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: [ollama:/root/.ollama]
+    profiles: [local]
+
+  t49:
+    <<: *app
+    command: uvicorn variants.t49_webgpt.main:app --host 0.0.0.0 --port 8047
+    ports: ["8047:8047"]
+    profiles: [t49]
+
+volumes:
+  qdrant: {}
+  ollama: {}

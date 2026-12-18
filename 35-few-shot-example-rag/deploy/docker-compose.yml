@@ -1,0 +1,33 @@
+x-app: &app
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+  env_file: .env
+  environment:
+    MODEL_PRESET: ${MODEL_PRESET:-fake}
+    RAG_STORE: ${RAG_STORE:-memory}
+    QDRANT_URL: http://qdrant:6333
+    OLLAMA_BASE_URL: http://ollama:11434
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    ports: ["6333:6333"]
+    volumes: [qdrant:/qdrant/storage]
+    profiles: [infra, t40]
+
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: [ollama:/root/.ollama]
+    profiles: [local]
+
+  t40:
+    <<: *app
+    command: uvicorn variants.t40_few_shot.main:app --host 0.0.0.0 --port 8135
+    ports: ["8135:8135"]
+    profiles: [t40]
+
+volumes:
+  qdrant: {}
+  ollama: {}

@@ -1,0 +1,32 @@
+variant: t45
+title: Atlas
+docs_path: data/generated/northwind/docs
+eval_set: evals/t45.jsonl
+models:
+  chat:
+    provider: fake
+    name: fake-chat
+  embeddings:
+    provider: fake
+    name: fake-embed
+  reranker:
+    provider: fake
+    name: fake-rerank
+retrieval:
+  store: memory
+  collection: t45_atlas
+  mode: hybrid
+  k_retrieve: 30
+  k_final: 5
+  min_score: 0.08
+  rerank: true
+generation:
+  max_tokens: 700
+  temperature: 0.0
+  fallback_message: "I could not find that in the provided documents."
+strategy:
+  enabled: true
+  kind: atlas
+  max_steps: 3
+  branches: 3
+  variants: 4

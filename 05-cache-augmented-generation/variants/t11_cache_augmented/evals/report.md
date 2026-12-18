@@ -12,8 +12,8 @@ Config hash: `6e3a12b8e3a8`
 | cache_encodings | 21 |
 | cache_entries | 21 |
 | out_of_scope_refusal_rate | 1.0000 |
-| p50_latency_ms | 0.2999 |
-| p95_latency_ms | 0.8390 |
+| p50_latency_ms | 0.2356 |
+| p95_latency_ms | 0.5924 |
 | questions | 8 |
 | failures | 0 |
 
