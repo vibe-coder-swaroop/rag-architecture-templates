@@ -22,12 +22,56 @@ jobs:
         template:
           - 01-naive-rag
           - 02-advanced-rag
+          - 03-modular-rag
+          - 04-long-context-rag
+          - 05-cache-augmented-generation
+          - 06-adaptive-rag
+          - 07-corrective-rag
+          - 08-self-rag
+          - 09-speculative-rag
+          - 10-flare
+          - 11-auto-rag-deeprag
+          - 12-astute-rag
+          - 13-corag
+          - 14-rq-rag
+          - 15-refrag
           - 16-agentic-rag
+          - 17-agentic-web-rag
+          - 18-deep-research-rag
+          - 19-tree-of-thought-rag
+          - 20-graph-rag
+          - 21-lightrag
+          - 22-hipporag
+          - 23-kag
+          - 24-graphreader-gnn-rag
+          - 25-lazygraphrag
+          - 26-raptor
+          - 27-iterative-multihop-rag
+          - 28-longrag-self-route
+          - 29-memorag
+          - 30-hyde
+          - 31-rag-fusion
+          - 32-contextual-rag
+          - 33-colrag-colbert
+          - 34-dpr
+          - 35-few-shot-example-rag
           - 36-multimodal-rag
+          - 37-visrag
+          - 38-table-aware-rag
           - 39-structured-rag
           - 40-memory-conversational-rag
+          - 41-realm
+          - 42-retro
+          - 43-atlas
+          - 44-fusion-in-decoder
+          - 45-raft
+          - 46-search-r1-reasoning-rag
+          - 47-webgpt-tool-augmented-lm
           - 48-verifiable-citation-rag
           - 49-privacy-preserving-rag
+          - 50-streaming-real-time-rag
+          - 51-surge
+          - 52-recursive-document-summarization-rag
 
     steps:
       - uses: actions/checkout@v4

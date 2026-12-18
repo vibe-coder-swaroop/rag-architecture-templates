@@ -15,6 +15,9 @@ venv/
 
 # Runtime
 data/chroma/
+data/generated/
+**/data/generated/
+
 *.sqlite3
 
 # Environment

@@ -1,0 +1,8 @@
+{"question": "What is the price of NF-4471-B?", "expected": "184.50"}
+{"question": "How quickly must a security incident be reported?", "expected": "one hour"}
+{"question": "How much annual leave do full-time employees receive?", "expected": "25 days"}
+{"question": "Who can approve a calibration?", "expected": "Level 2"}
+{"question": "When are approved returns refunded?", "expected": "five working days"}
+{"question": "Who won the 2026 football World Cup?", "out_of_scope": true}
+{"question": "What pressure is NF-4471-C rated to?", "expected": "10 bar"}
+{"question": "How long are calibration records retained?", "expected": "seven years"}

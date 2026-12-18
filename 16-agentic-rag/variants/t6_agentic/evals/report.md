@@ -9,8 +9,8 @@ Config hash: `bc8603710658`
 | recall_at_5 | 1.0000 |
 | mrr | 1.0000 |
 | out_of_scope_refusal_rate | 1.0000 |
-| p50_latency_ms | 2.6626 |
-| p95_latency_ms | 31.6075 |
+| p50_latency_ms | 3.3097 |
+| p95_latency_ms | 7.1390 |
 | questions | 2 |
 | failures | 0 |
 

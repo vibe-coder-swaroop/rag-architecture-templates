@@ -13,8 +13,9 @@ the folder into your project, swap the providers, restyle it, ship it.
 
 ## Status
 
-11 of 52 templates are built and verified. The rest are listed below with their place in the
-build order.
+All 52 templates are built with standalone implementations, tests, evaluations, documentation, and
+deployment files. Every architecture has an executable offline strategy and a documented production
+boundary for research systems that normally require pretrained models or live external services.
 
 | # | Template | Architecture | Gate |
 |---|---|---|---|
@@ -29,6 +30,48 @@ build order.
 | [40](./40-memory-conversational-rag) | **Memory / Conversational RAG** | Sessions, rewriting, human handoff | 19 tests, 0 eval failures |
 | [48](./48-verifiable-citation-rag) | **Verifiable RAG** | Per-claim entailment and audit trail | 17 tests, 0 eval failures |
 | [49](./49-privacy-preserving-rag) | **Privacy-Preserving RAG** | Multi-tenant isolation, JWT, RBAC | 19 tests, 0 eval failures |
+
+| [06](./06-adaptive-rag) | **Adaptive RAG** | Routes each question by complexity: greetings skip retrieval, simple questions use one hybrid retrieval, and complex questions use bounded iterative evidence gathering. | 23 tests, 0 eval failures |
+| [07](./07-corrective-rag) | **Corrective RAG (CRAG)** | Grade evidence, rewrite weak queries, and use a configured web fallback. | 21 tests, 0 eval failures |
+| [08](./08-self-rag) | **Self-RAG** | Expose retrieval, relevance, and support reflection tokens. | 21 tests, 0 eval failures |
+| [09](./09-speculative-rag) | **Speculative RAG** | Draft cheaply and verify citations against retrieved evidence. | 21 tests, 0 eval failures |
+| [10](./10-flare) | **FLARE** | Trigger retrieval when initial generation confidence is low. | 21 tests, 0 eval failures |
+| [11](./11-auto-rag-deeprag) | **Auto-RAG / DeepRAG** | Decide whether to retrieve or answer at every bounded step. | 21 tests, 0 eval failures |
+| [12](./12-astute-rag) | **Astute RAG** | Reconcile corpus evidence with parametric knowledge safely. | 21 tests, 0 eval failures |
+| [13](./13-corag) | **CoRAG** | Build tunable-length retrieval chains. | 21 tests, 0 eval failures |
+| [14](./14-rq-rag) | **RQ-RAG** | Rewrite questions into atomic retrieval subqueries. | 21 tests, 0 eval failures |
+| [15](./15-refrag) | **REFRAG** | Search compressed signatures and expand selected evidence. | 21 tests, 0 eval failures |
+| [17](./17-agentic-web-rag) | **Agentic Web RAG** | Combine corpus retrieval with an explicit web provider. | 21 tests, 0 eval failures |
+| [18](./18-deep-research-rag) | **Deep Research RAG** | Run parallel research branches and synthesize cited findings. | 21 tests, 0 eval failures |
+| [19](./19-tree-of-thought-rag) | **Tree of Thought RAG** | Score retrieval branches and prune weaker evidence paths. | 21 tests, 0 eval failures |
+| [20](./20-graph-rag) | **Graph RAG** | Expand vector hits through an entity/chunk graph. | 21 tests, 0 eval failures |
+| [21](./21-lightrag) | **LightRAG** | Combine local entity and global theme retrieval. | 21 tests, 0 eval failures |
+| [22](./22-hipporag) | **HippoRAG** | Propagate evidence scores with personalised PageRank. | 21 tests, 0 eval failures |
+| [23](./23-kag) | **KAG** | Guide graph/text retrieval with a logical query form. | 21 tests, 0 eval failures |
+| [24](./24-graphreader-gnn-rag) | **GraphReader / GNN-RAG** | Traverse a bounded graph-of-notes reasoning path. | 21 tests, 0 eval failures |
+| [25](./25-lazygraphrag) | **LazyGraphRAG** | Build cheap graph links and summarize at query time. | 21 tests, 0 eval failures |
+| [26](./26-raptor) | **RAPTOR** | Build and route a recursive summary tree. | 21 tests, 0 eval failures |
+| [27](./27-iterative-multihop-rag) | **Iterative / Multi-hop RAG** | Retrieve repeatedly until evidence coverage or budget exhaustion. | 21 tests, 0 eval failures |
+| [28](./28-longrag-self-route) | **LongRAG + Self-Route** | Route between grouped long units and ordinary chunks. | 21 tests, 0 eval failures |
+| [29](./29-memorag) | **MemoRAG** | Derive retrieval clues from per-document memories. | 21 tests, 0 eval failures |
+| [30](./30-hyde) | **HyDE** | Embed a hypothetical answer for retrieval. | 21 tests, 0 eval failures |
+| [31](./31-rag-fusion) | **RAG-Fusion** | Fuse independent reformulation result lists with RRF. | 21 tests, 0 eval failures |
+| [32](./32-contextual-rag) | **Contextual RAG** | Attach document and section context to selected chunks. | 21 tests, 0 eval failures |
+| [33](./33-colrag-colbert) | **ColRAG / ColBERT** | Score token vectors using late-interaction MaxSim. | 21 tests, 0 eval failures |
+| [34](./34-dpr) | **DPR** | Retrieve with separate query/document projections and lexical alignment. | 21 tests, 0 eval failures |
+| [35](./35-few-shot-example-rag) | **Few-Shot Example RAG** | Retrieve demonstrations before generating from evidence. | 21 tests, 0 eval failures |
+| [37](./37-visrag) | **VisRAG** | Use page-level visual representations without OCR. | 21 tests, 0 eval failures |
+| [38](./38-table-aware-rag) | **Table-Aware RAG** | Retrieve table rows with their column headers. | 21 tests, 0 eval failures |
+| [41](./41-realm) | **REALM** | Train query/document term weights for learned retrieval. | 21 tests, 0 eval failures |
+| [42](./42-retro) | **RETRO** | Retrieve neighbours for each prompt segment. | 21 tests, 0 eval failures |
+| [43](./43-atlas) | **Atlas** | Combine learned retrieval and passage-level decoder fusion. | 21 tests, 0 eval failures |
+| [44](./44-fusion-in-decoder) | **Fusion-in-Decoder** | Encode passages separately before decoder fusion. | 21 tests, 0 eval failures |
+| [45](./45-raft) | **RAFT** | Train oracle-document preference with distractors. | 21 tests, 0 eval failures |
+| [46](./46-search-r1-reasoning-rag) | **Search-R1 / Reasoning RAG** | Interleave think and search steps in a bounded loop. | 21 tests, 0 eval failures |
+| [47](./47-webgpt-tool-augmented-lm) | **WebGPT / Tool-Augmented LM** | Run constrained search/find/quote browser actions. | 21 tests, 0 eval failures |
+| [50](./50-streaming-real-time-rag) | **Streaming / Real-Time RAG** | Apply idempotent events directly to the searchable index. | 22 tests, 0 eval failures |
+| [51](./51-surge) | **SURGE** | Return schema-constrained output with per-fact grounding. | 21 tests, 0 eval failures |
+| [52](./52-recursive-document-summarization-rag) | **Recursive Document Summarization RAG** | Route across corpus, document, and section summaries. | 21 tests, 0 eval failures |
 
 Every template above passes, from a clean virtualenv:
 
@@ -77,64 +120,64 @@ one assumes you understand the one before it.
 
 | # | Template | What it does | Status |
 |---|---|---|---|
-| 06 | Adaptive RAG | Routes each query by complexity | Planned |
-| 07 | Corrective RAG (CRAG) | Evaluates evidence quality, falls back to web search | Planned |
-| 08 | Self-RAG | Trained reflection tokens | Planned |
-| 09 | Speculative RAG | Cheap drafter, expensive verifier | Planned |
-| 10 | FLARE | Retrieves mid-generation on low confidence | Planned |
-| 11 | Auto-RAG / DeepRAG | Retrieve-vs-reason decision at every step | Planned |
-| 12 | Astute RAG | Reconciles parametric knowledge with retrieved text | Planned |
-| 13 | CoRAG | Trained retrieval chains, tunable length | Planned |
-| 14 | RQ-RAG | Fine-tuned query rewriting via special tokens | Planned |
-| 15 | REFRAG | RL policy expands compressed chunks on demand | Planned |
+| 06 | Adaptive RAG | Routes each query by complexity | ✅ Ready |
+| 07 | Corrective RAG (CRAG) | Evaluates evidence quality, falls back to web search | ✅ Ready |
+| 08 | Self-RAG | Trained reflection tokens | ✅ Ready |
+| 09 | Speculative RAG | Cheap drafter, expensive verifier | ✅ Ready |
+| [10](./10-flare) | FLARE | Retrieves mid-generation on low confidence | ✅ Ready |
+| [11](./11-auto-rag-deeprag) | Auto-RAG / DeepRAG | Retrieve-vs-reason decision at every step | ✅ Ready |
+| [12](./12-astute-rag) | Astute RAG | Reconciles parametric knowledge with retrieved text | ✅ Ready |
+| [13](./13-corag) | CoRAG | Trained retrieval chains, tunable length | ✅ Ready |
+| [14](./14-rq-rag) | RQ-RAG | Fine-tuned query rewriting via special tokens | ✅ Ready |
+| [15](./15-refrag) | REFRAG | RL policy expands compressed chunks on demand | ✅ Ready |
 
 ### Agentic and research
 
 | # | Template | What it does | Status |
 |---|---|---|---|
 | [16](./16-agentic-rag) | Agentic RAG | LLM drives retrieval and tool calls in a loop | ✅ Ready |
-| 17 | Agentic Web RAG | Live web search as the retrieval backend | Planned |
-| 18 | Deep Research RAG | Parallel agents, long-form cited report | Planned |
-| 19 | Tree of Thought RAG | Competing branches, scored and pruned | Planned |
+| [17](./17-agentic-web-rag) | Agentic Web RAG | Live web search as the retrieval backend | ✅ Ready |
+| [18](./18-deep-research-rag) | Deep Research RAG | Parallel agents, long-form cited report | ✅ Ready |
+| [19](./19-tree-of-thought-rag) | Tree of Thought RAG | Competing branches, scored and pruned | ✅ Ready |
 
 ### Graph and hierarchical
 
 | # | Template | What it does | Status |
 |---|---|---|---|
-| 20 | Graph RAG | Knowledge graph + community summaries | Planned |
-| 21 | LightRAG | Dual-level entity and theme retrieval, incremental updates | Planned |
-| 22 | HippoRAG | Personalised PageRank over an LLM-built graph | Planned |
-| 23 | KAG | Logical-form reasoning with mutual KG/text indexing | Planned |
-| 24 | GraphReader / GNN-RAG | Graph-of-notes traversal / GNN reasoning subgraphs | Planned |
-| 25 | LazyGraphRAG | Cheap index-time graph, query-time summaries | Planned |
-| 26 | RAPTOR | Recursive clustering into a summary tree | Planned |
+| [20](./20-graph-rag) | Graph RAG | Knowledge graph + community summaries | ✅ Ready |
+| [21](./21-lightrag) | LightRAG | Dual-level entity and theme retrieval, incremental updates | ✅ Ready |
+| [22](./22-hipporag) | HippoRAG | Personalised PageRank over an LLM-built graph | ✅ Ready |
+| [23](./23-kag) | KAG | Logical-form reasoning with mutual KG/text indexing | ✅ Ready |
+| [24](./24-graphreader-gnn-rag) | GraphReader / GNN-RAG | Graph-of-notes traversal / GNN reasoning subgraphs | ✅ Ready |
+| [25](./25-lazygraphrag) | LazyGraphRAG | Cheap index-time graph, query-time summaries | ✅ Ready |
+| [26](./26-raptor) | RAPTOR | Recursive clustering into a summary tree | ✅ Ready |
 
 ### Iterative and multi-hop
 
 | # | Template | What it does | Status |
 |---|---|---|---|
-| 27 | Iterative / Multi-hop RAG | Retrieve, reason, retrieve until a stopping condition | Planned |
-| 28 | LongRAG + Self-Route | Large grouped units, per-query routing | Planned |
-| 29 | MemoRAG | Corpus memory generates query-time retrieval clues | Planned |
+| [27](./27-iterative-multihop-rag) | Iterative / Multi-hop RAG | Retrieve, reason, retrieve until a stopping condition | ✅ Ready |
+| [28](./28-longrag-self-route) | LongRAG + Self-Route | Large grouped units, per-query routing | ✅ Ready |
+| [29](./29-memorag) | MemoRAG | Corpus memory generates query-time retrieval clues | ✅ Ready |
 
 ### Retrieval technique
 
 | # | Template | What it does | Status |
 |---|---|---|---|
-| 30 | HyDE | Embed a hypothetical answer instead of the query | Planned |
-| 31 | RAG-Fusion | N query reformulations, N retrievals, RRF merge | Planned |
-| 32 | Contextual RAG | LLM prepends document context to each chunk | Planned |
-| 33 | ColRAG / ColBERT | Late interaction, one vector per token | Planned |
-| 34 | DPR | Contrastively trained bi-encoder retrieval | Planned |
-| 35 | Few-Shot Example RAG | Retrieve demonstration pairs instead of documents | Planned |
+| [30](./30-hyde) | HyDE | Embed a hypothetical answer instead of the query | ✅ Ready |
+| [31](./31-rag-fusion) | RAG-Fusion | N query reformulations, N retrievals, RRF merge | ✅ Ready |
+| [32](./32-contextual-rag) | Contextual RAG | LLM prepends document context to each chunk | ✅ Ready |
+| [33](./33-colrag-colbert) | ColRAG / ColBERT | Late interaction, one vector per token | ✅ Ready |
+| [34](./34-dpr) | DPR | Contrastively trained bi-encoder retrieval | ✅ Ready |
+| [35](./35-few-shot-example-rag) | Few-Shot Example RAG | Retrieve demonstration pairs instead of documents | ✅ Ready |
 
 ### Modality and structure
 
 | # | Template | What it does | Status |
 |---|---|---|---|
 | [36](./36-multimodal-rag) | Multimodal RAG | Images, video, audio and pages as first-class evidence | ✅ Ready |
-| 37 | VisRAG | VLM reads pages as images, no OCR | Planned |
-| 38 | Table-Aware RAG | Row-level chunking with column headers | Planned |
+| [37](./37-visrag) | VisRAG | VLM reads pages as images, no OCR | ✅ Ready |
+| [38](./38-table-aware-rag) | Table-Aware RAG | Row-level chunking with column headers | ✅ Ready |
 | [39](./39-structured-rag) | Structured RAG | Text-to-SQL with schema linking | ✅ Ready |
 
 ### Memory and conversation
@@ -147,13 +190,13 @@ one assumes you understand the one before it.
 
 | # | Template | What it does | Status |
 |---|---|---|---|
-| 41 | REALM | End-to-end learned retrieval | Planned |
-| 42 | RETRO | Chunked cross-attention over a trillion-token store | Planned |
-| 43 | Atlas | Jointly trained Contriever + Fusion-in-Decoder | Planned |
-| 44 | Fusion-in-Decoder | Encode passages separately, fuse in the decoder | Planned |
-| 45 | RAFT | Fine-tunes the generator on oracle documents | Planned |
-| 46 | Search-R1 / Reasoning RAG | RL-trained interleaved think/search tokens | Planned |
-| 47 | WebGPT / Tool-Augmented LM | Learned browser actions via RLHF | Planned |
+| [41](./41-realm) | REALM | End-to-end learned retrieval | ✅ Ready |
+| [42](./42-retro) | RETRO | Chunked cross-attention over a trillion-token store | ✅ Ready |
+| [43](./43-atlas) | Atlas | Jointly trained Contriever + Fusion-in-Decoder | ✅ Ready |
+| [44](./44-fusion-in-decoder) | Fusion-in-Decoder | Encode passages separately, fuse in the decoder | ✅ Ready |
+| [45](./45-raft) | RAFT | Fine-tunes the generator on oracle documents | ✅ Ready |
+| [46](./46-search-r1-reasoning-rag) | Search-R1 / Reasoning RAG | RL-trained interleaved think/search tokens | ✅ Ready |
+| [47](./47-webgpt-tool-augmented-lm) | WebGPT / Tool-Augmented LM | Learned browser actions via RLHF | ✅ Ready |
 
 ### Operational and compliance
 
@@ -161,9 +204,9 @@ one assumes you understand the one before it.
 |---|---|---|---|
 | [48](./48-verifiable-citation-rag) | Verifiable / Citation RAG | Per-claim NLI attribution verification | ✅ Ready |
 | [49](./49-privacy-preserving-rag) | Privacy-Preserving RAG | On-device embedding, DP noise, federated retrieval | ✅ Ready |
-| 50 | Streaming / Real-Time RAG | Event stream to index in seconds | Planned |
-| 51 | SURGE | Schema-constrained generation with per-field grounding | Planned |
-| 52 | Recursive Document Summarization RAG | Multi-level summary tree with query routing | Planned |
+| [50](./50-streaming-real-time-rag) | Streaming / Real-Time RAG | Event stream to index in seconds | ✅ Ready |
+| [51](./51-surge) | SURGE | Schema-constrained generation with per-field grounding | ✅ Ready |
+| [52](./52-recursive-document-summarization-rag) | Recursive Document Summarization RAG | Multi-level summary tree with query routing | ✅ Ready |
 
 ---
 
@@ -193,8 +236,8 @@ Every template is built to the same conventions, so moving from one to another i
 
 ### The shared engine
 
-All eleven templates are built on the same engine, vendored into each folder so it runs
-alone. Three of them add to it: template 03 adds `core/modular/`, because the modular pipeline
+All 52 templates are built on the same engine, vendored into each folder so it runs
+alone. Completed templates 01–05 add to it: template 03 adds `core/modular/`, because the modular pipeline
 is the point of that template, template 04 adds `core/retrieval/long_context.py`, because the
 whole-document strategy is the point of that one, and template 05 adds `core/cache/`, because
 the corpus prefix cache is the point of that one:
@@ -219,6 +262,7 @@ core/
   text.py         shared tokenisation and the relevance threshold
   modular/        the modular layer - stage registry, pipeline and shipped modules (03 only)
   cache/          the corpus prefix cache - build, reuse, invalidate, stats (05 only)
+  architectures/  executable strategy implementations for the additional templates
 ```
 
 ---
@@ -264,7 +308,7 @@ MIT — see [LICENSE](LICENSE). Use freely in client work, modify, resell.
 
 ## Acknowledgements
 
-The engine and the eleven finished templates are built on patterns from the published literature
+The engine and the 52 finished templates are built on patterns from the published literature
 and mainstream open-source projects — LangChain, LlamaIndex, Haystack, Microsoft GraphRAG,
 LightRAG, RAGFlow, DSPy, ColBERT, RAPTOR and others. The modular pipeline follows the
 five-stage decomposition in *Modular RAG: Transforming RAG Systems into LEGO-like Reconfigurable
